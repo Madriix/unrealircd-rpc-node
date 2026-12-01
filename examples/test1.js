@@ -105,4 +105,23 @@ bot.on('message', async function (event) {
         // urpc.close();
     }
 
+    if (!/^#/.test(event.target) && /^!test_log_send$/.test(event.message)) {
+        		
+		const urpc = await UnrealIRCdRpc.getInstance();
+
+		if (!urpc) {
+			console.log("Unable to connect to the UnrealIRCd RPC.");
+			return;
+		}
+
+		const rpc = urpc.connection;
+
+		await rpc.log().send({
+			msg: 'test',
+			level: 'info',
+			subsystem: 'sysop',
+			event_id: 'USER_TEST'
+		});
+    }
+
 });
